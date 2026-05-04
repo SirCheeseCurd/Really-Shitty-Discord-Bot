@@ -25,6 +25,7 @@ COGS = [
     "bots.core.cogs.welcome",
     "bots.core.cogs.roles",
     "bots.core.cogs.audit",
+    "bots.core.cogs.hotreload",
 ]
 
 
