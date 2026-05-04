@@ -2,7 +2,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 from shared import database as db
-from shared.config import GUILD_ID
+from shared.config import GUILD_ID, TICKET_CATEGORY, MOD_ROLE, ADMIN_ROLE
 import logging
 
 log = logging.getLogger(__name__)
@@ -84,10 +84,10 @@ class OpenTicketButton(discord.ui.View):
             )
             return
 
-        category = discord.utils.get(guild.categories, name="Tickets")
+        category = discord.utils.get(guild.categories, name=TICKET_CATEGORY)
         if not category:
             await interaction.followup.send(
-                "No 'Tickets' category found. Ask an admin to create one.",
+                f"No '{TICKET_CATEGORY}' category found. Ask an admin to create one.",
                 ephemeral=True,
             )
             return
@@ -95,7 +95,7 @@ class OpenTicketButton(discord.ui.View):
         ticket_number = await db.get_next_ticket_number()
         channel_name = f"ticket-{ticket_number}"
 
-        mod_role = discord.utils.get(guild.roles, name="Golden_Programmer")
+        mod_role = discord.utils.get(guild.roles, name=MOD_ROLE)
         overwrites = {
             guild.default_role: discord.PermissionOverwrite(view_channel=False),
             user: discord.PermissionOverwrite(
@@ -151,7 +151,7 @@ class Tickets(commands.Cog):
         description="Opens the bonus ticket panel",
     )
     @app_commands.guilds(GUILD)
-    @app_commands.checks.has_any_role("Golden_Programmer", "Mayor")
+    @app_commands.checks.has_any_role(MOD_ROLE, ADMIN_ROLE)
     async def bonus(self, interaction: discord.Interaction):
         embed = discord.Embed(
             title="Bonus Application",
@@ -165,7 +165,7 @@ class Tickets(commands.Cog):
         description="Close the current ticket channel",
     )
     @app_commands.guilds(GUILD)
-    @app_commands.checks.has_any_role("Golden_Programmer", "Mayor")
+    @app_commands.checks.has_any_role(MOD_ROLE, ADMIN_ROLE)
     async def closeticket(self, interaction: discord.Interaction):
         closed = await db.close_ticket(interaction.channel.id)
         if not closed:
