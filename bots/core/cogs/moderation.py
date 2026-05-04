@@ -3,6 +3,7 @@ from discord import app_commands
 from discord.ext import commands
 from shared import database as db
 from shared.config import GUILD_ID
+from shared.validation import truncate, MAX_REASON_LENGTH
 import datetime
 import logging
 
@@ -48,6 +49,7 @@ class Moderation(commands.Cog):
         if err:
             return await interaction.response.send_message(err, ephemeral=True)
 
+        reason = truncate(reason, MAX_REASON_LENGTH)
         warn_id = await db.add_warning(user.id, interaction.user.id, reason)
         warnings = await db.get_warnings(user.id)
 
@@ -118,6 +120,7 @@ class Moderation(commands.Cog):
         if err:
             return await interaction.response.send_message(err, ephemeral=True)
 
+        reason = truncate(reason, MAX_REASON_LENGTH)
         await user.kick(reason=f"{interaction.user}: {reason}")
 
         embed = discord.Embed(title="User Kicked", color=discord.Color.orange())
@@ -141,6 +144,7 @@ class Moderation(commands.Cog):
         if err:
             return await interaction.response.send_message(err, ephemeral=True)
 
+        reason = truncate(reason, MAX_REASON_LENGTH)
         await user.ban(reason=f"{interaction.user}: {reason}", delete_message_days=0)
 
         embed = discord.Embed(title="User Banned", color=discord.Color.red())
@@ -171,6 +175,7 @@ class Moderation(commands.Cog):
         if err:
             return await interaction.response.send_message(err, ephemeral=True)
 
+        reason = truncate(reason, MAX_REASON_LENGTH)
         minutes = max(1, min(minutes, 40320))
         duration = datetime.timedelta(minutes=minutes)
         await user.timeout(duration, reason=f"{interaction.user}: {reason}")
