@@ -24,6 +24,7 @@ COGS = [
     "bots.utility.cogs.remindme",
     "bots.utility.cogs.afk",
     "bots.utility.cogs.announcements",
+    "shared.help_cog",
 ]
 
 

@@ -26,6 +26,7 @@ COGS = [
     "bots.core.cogs.roles",
     "bots.core.cogs.audit",
     "bots.core.cogs.hotreload",
+    "shared.help_cog",
 ]
 
 

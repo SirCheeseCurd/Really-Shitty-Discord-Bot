@@ -25,6 +25,7 @@ COGS = [
     "bots.admin.cogs.backup",
     "bots.admin.cogs.botstats",
     "bots.admin.cogs.health",
+    "shared.help_cog",
 ]
 
 
