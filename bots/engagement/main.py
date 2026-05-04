@@ -23,6 +23,7 @@ COGS = [
     "bots.engagement.cogs.leaderboard",
     "bots.engagement.cogs.reaction_roles",
     "bots.engagement.cogs.starboard",
+    "bots.engagement.cogs.analytics",
 ]
 
 
