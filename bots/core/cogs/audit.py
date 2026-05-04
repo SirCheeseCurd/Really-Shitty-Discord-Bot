@@ -1,8 +1,8 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-from bot import database as db
-from bot.config import GUILD_ID
+from shared import database as db
+from shared.config import GUILD_ID
 import logging
 
 log = logging.getLogger(__name__)
@@ -36,8 +36,6 @@ class Audit(commands.Cog):
         embed.set_footer(text=discord.utils.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"))
         await channel.send(embed=embed)
 
-    # -- Configuration -------------------------------------------------------
-
     @app_commands.command(
         name="setauditlog",
         description="Set the channel for audit log messages",
@@ -52,8 +50,6 @@ class Audit(commands.Cog):
         await interaction.response.send_message(
             f"Audit log channel set to {channel.mention}.", ephemeral=True
         )
-
-    # -- Listeners -----------------------------------------------------------
 
     @commands.Cog.listener()
     async def on_member_ban(self, guild: discord.Guild, user: discord.User):
@@ -86,7 +82,6 @@ class Audit(commands.Cog):
     async def on_member_update(
         self, before: discord.Member, after: discord.Member
     ):
-        # Log timeout changes
         if before.timed_out_until != after.timed_out_until:
             if after.timed_out_until:
                 await self._log_event(
@@ -103,7 +98,6 @@ class Audit(commands.Cog):
                     discord.Color.green(),
                 )
 
-        # Log role changes
         added = set(after.roles) - set(before.roles)
         removed = set(before.roles) - set(after.roles)
         if added:

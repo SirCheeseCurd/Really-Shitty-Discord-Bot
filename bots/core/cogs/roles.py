@@ -1,7 +1,7 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-from bot.config import GUILD_ID
+from shared.config import GUILD_ID
 import logging
 
 log = logging.getLogger(__name__)

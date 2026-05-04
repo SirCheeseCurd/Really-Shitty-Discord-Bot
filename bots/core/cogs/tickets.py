@@ -1,8 +1,8 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-from bot import database as db
-from bot.config import GUILD_ID
+from shared import database as db
+from shared.config import GUILD_ID
 import logging
 
 log = logging.getLogger(__name__)
@@ -41,13 +41,11 @@ class CloseTicketButton(discord.ui.View):
             )
         )
 
-        # Lock the channel so no one can send messages
         await interaction.channel.set_permissions(
             interaction.guild.default_role,
             view_channel=False,
             send_messages=False,
         )
-        # Rename to show closed
         await interaction.channel.edit(
             name=f"closed-{interaction.channel.name}"
         )
@@ -78,7 +76,6 @@ class OpenTicketButton(discord.ui.View):
         guild = interaction.guild
         user = interaction.user
 
-        # One open ticket per user
         existing = await db.get_open_ticket_for_user(user.id)
         if existing:
             await interaction.followup.send(
@@ -87,7 +84,6 @@ class OpenTicketButton(discord.ui.View):
             )
             return
 
-        # Find or validate the Tickets category
         category = discord.utils.get(guild.categories, name="Tickets")
         if not category:
             await interaction.followup.send(
@@ -99,7 +95,6 @@ class OpenTicketButton(discord.ui.View):
         ticket_number = await db.get_next_ticket_number()
         channel_name = f"ticket-{ticket_number}"
 
-        # Permission overwrites
         mod_role = discord.utils.get(guild.roles, name="Golden_Programmer")
         overwrites = {
             guild.default_role: discord.PermissionOverwrite(view_channel=False),
@@ -118,7 +113,6 @@ class OpenTicketButton(discord.ui.View):
 
         await db.create_ticket(ticket_number, user.id, channel.id)
 
-        # Welcome message with close button
         embed = discord.Embed(
             title=f"Ticket #{ticket_number}",
             description=(
@@ -149,7 +143,6 @@ class Tickets(commands.Cog):
         self.bot = bot
 
     async def cog_load(self):
-        # Register persistent views so buttons survive restarts
         self.bot.add_view(OpenTicketButton())
         self.bot.add_view(CloseTicketButton())
 

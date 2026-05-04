@@ -1,8 +1,8 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-from bot import database as db
-from bot.config import GUILD_ID
+from shared import database as db
+from shared.config import GUILD_ID
 import logging
 
 log = logging.getLogger(__name__)

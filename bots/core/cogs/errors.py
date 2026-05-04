@@ -11,7 +11,6 @@ class ErrorHandler(commands.Cog):
 
     def __init__(self, bot: commands.Bot):
         self.bot = bot
-        # Hook into the command tree's error handler
         self.bot.tree.on_error = self.on_app_command_error
 
     async def on_app_command_error(
@@ -39,7 +38,7 @@ class ErrorHandler(commands.Cog):
             else:
                 await interaction.response.send_message(msg, ephemeral=True)
         except discord.HTTPException:
-            pass  # interaction expired
+            pass
 
 
 async def setup(bot: commands.Bot):

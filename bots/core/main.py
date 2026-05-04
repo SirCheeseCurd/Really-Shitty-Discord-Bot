@@ -1,40 +1,34 @@
+import sys
+import os
+
+# Ensure project root is on sys.path for shared imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+
 import discord
 from discord.ext import commands
-from bot.config import DISCORD_TOKEN, GUILD_ID
-from bot import database as db
-import logging
+from shared.config import DISCORD_TOKEN, GUILD_ID
+from shared import database as db
+from shared.logging_setup import setup_logging
 
-# -- Logging setup -----------------------------------------------------------
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler("bot.log", encoding="utf-8"),
-    ],
-)
-log = logging.getLogger("bot")
-
-# -- Bot setup ---------------------------------------------------------------
+log = setup_logging("core-bot")
 
 GUILD = discord.Object(id=GUILD_ID)
 
 intents = discord.Intents.default()
 intents.message_content = True
-intents.members = True  # Required for welcome/goodbye and moderation
+intents.members = True
 
 COGS = [
-    "bot.cogs.errors",
-    "bot.cogs.tickets",
-    "bot.cogs.moderation",
-    "bot.cogs.welcome",
-    "bot.cogs.roles",
-    "bot.cogs.audit",
+    "bots.core.cogs.errors",
+    "bots.core.cogs.tickets",
+    "bots.core.cogs.moderation",
+    "bots.core.cogs.welcome",
+    "bots.core.cogs.roles",
+    "bots.core.cogs.audit",
 ]
 
 
-class PMIBot(commands.Bot):
+class CoreBot(commands.Bot):
     def __init__(self):
         super().__init__(command_prefix="!", intents=intents)
 
@@ -50,11 +44,11 @@ class PMIBot(commands.Bot):
                 log.exception("Failed to load cog: %s", cog)
 
     async def on_ready(self):
-        log.info("Logged in as %s (ID: %d)", self.user, self.user.id)
+        log.info("Core bot logged in as %s (ID: %d)", self.user, self.user.id)
         log.info("Guilds: %d", len(self.guilds))
 
 
-bot = PMIBot()
+bot = CoreBot()
 
 
 @bot.tree.command(name="sync", description="Sync slash commands (owner only)")

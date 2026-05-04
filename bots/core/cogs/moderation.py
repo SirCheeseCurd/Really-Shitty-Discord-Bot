@@ -1,8 +1,8 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-from bot import database as db
-from bot.config import GUILD_ID
+from shared import database as db
+from shared.config import GUILD_ID
 import datetime
 import logging
 
@@ -34,8 +34,6 @@ class Moderation(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
-    # -- /warn ---------------------------------------------------------------
-
     @app_commands.command(name="warn", description="Warn a user")
     @app_commands.guilds(GUILD)
     @app_commands.describe(user="User to warn", reason="Reason for the warning")
@@ -65,8 +63,6 @@ class Moderation(commands.Cog):
         await interaction.response.send_message(embed=embed)
         log.info("Warned %s (%d) -- reason: %s", user, user.id, reason)
 
-    # -- /warnings -----------------------------------------------------------
-
     @app_commands.command(name="warnings", description="View warnings for a user")
     @app_commands.guilds(GUILD)
     @app_commands.describe(user="User to check")
@@ -84,7 +80,7 @@ class Moderation(commands.Cog):
             title=f"Warnings for {user.display_name}",
             color=discord.Color.orange(),
         )
-        for w in warns[:25]:  # embed field limit
+        for w in warns[:25]:
             embed.add_field(
                 name=f"#{w['id']} -- {w['created_at'][:16]}",
                 value=f"By <@{w['moderator_id']}>: {w['reason'] or 'No reason'}",
@@ -92,8 +88,6 @@ class Moderation(commands.Cog):
             )
         embed.set_footer(text=f"Total: {len(warns)}")
         await interaction.response.send_message(embed=embed, ephemeral=True)
-
-    # -- /clearwarnings ------------------------------------------------------
 
     @app_commands.command(
         name="clearwarnings", description="Clear all warnings for a user"
@@ -109,8 +103,6 @@ class Moderation(commands.Cog):
             f"Cleared {count} warning(s) for {user.mention}.", ephemeral=True
         )
         log.info("Cleared %d warnings for %s (%d)", count, user, user.id)
-
-    # -- /kick ---------------------------------------------------------------
 
     @app_commands.command(name="kick", description="Kick a user from the server")
     @app_commands.guilds(GUILD)
@@ -135,8 +127,6 @@ class Moderation(commands.Cog):
         await interaction.response.send_message(embed=embed)
         log.info("Kicked %s (%d) -- reason: %s", user, user.id, reason)
 
-    # -- /ban ----------------------------------------------------------------
-
     @app_commands.command(name="ban", description="Ban a user from the server")
     @app_commands.guilds(GUILD)
     @app_commands.describe(user="User to ban", reason="Reason for the ban")
@@ -159,8 +149,6 @@ class Moderation(commands.Cog):
         embed.add_field(name="Reason", value=reason, inline=False)
         await interaction.response.send_message(embed=embed)
         log.info("Banned %s (%d) -- reason: %s", user, user.id, reason)
-
-    # -- /mute (timeout) -----------------------------------------------------
 
     @app_commands.command(
         name="mute", description="Timeout a user (mute)"
@@ -200,8 +188,6 @@ class Moderation(commands.Cog):
             minutes,
             reason,
         )
-
-    # -- /unmute -------------------------------------------------------------
 
     @app_commands.command(name="unmute", description="Remove timeout from a user")
     @app_commands.guilds(GUILD)
