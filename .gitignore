@@ -11,6 +11,10 @@ __pycache__/
 .vscode/
 .idea/
 
+# Runtime
+supervisor_status.json
+*.log
+
 # OS
 .DS_Store
 Thumbs.db
