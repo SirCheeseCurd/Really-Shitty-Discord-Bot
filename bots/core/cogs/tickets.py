@@ -3,11 +3,13 @@ from discord import app_commands
 from discord.ext import commands
 from shared import database as db
 from shared.config import GUILD_ID, TICKET_CATEGORY, MOD_ROLE, ADMIN_ROLE
+from shared.validation import Cooldown
 import logging
 
 log = logging.getLogger(__name__)
 
 GUILD = discord.Object(id=GUILD_ID)
+_ticket_cooldown = Cooldown(seconds=30)
 
 
 class CloseTicketButton(discord.ui.View):
@@ -76,6 +78,14 @@ class OpenTicketButton(discord.ui.View):
         guild = interaction.guild
         user = interaction.user
 
+        # Rate limit: 30s between ticket creations
+        if remaining := _ticket_cooldown.check(user.id):
+            await interaction.followup.send(
+                f"Please wait {remaining:.0f}s before opening another ticket.",
+                ephemeral=True,
+            )
+            return
+
         existing = await db.get_open_ticket_for_user(user.id)
         if existing:
             await interaction.followup.send(
@@ -112,6 +122,7 @@ class OpenTicketButton(discord.ui.View):
         )
 
         await db.create_ticket(ticket_number, user.id, channel.id)
+        _ticket_cooldown.trigger(user.id)
 
         embed = discord.Embed(
             title=f"Ticket #{ticket_number}",
