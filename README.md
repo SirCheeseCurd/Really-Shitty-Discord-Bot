@@ -145,6 +145,7 @@ shared/
   database.py         -- SQLite with WAL mode, all table schemas and helpers
   logging_setup.py    -- per-bot file + console logging
   help_cog.py         -- /help command shared by all bots
+  validation.py       -- input length limits, rate-limit helpers
 bots/
   core/cogs/          -- tickets, moderation, welcome, roles, audit, errors, hotreload
   engagement/cogs/    -- xp, leaderboard, reaction_roles, starboard, analytics
@@ -162,3 +163,10 @@ tools/
 - discord.py 2.3+
 - python-dotenv
 - aiosqlite
+
+## Security
+
+- **Parameterized queries** -- all SQL uses `?` placeholders (no string interpolation)
+- **Input validation** -- user-supplied text (reasons, AFK messages, reminders) is truncated to safe limits
+- **Rate limiting** -- ticket creation has a 30s per-user cooldown to prevent spam
+- **DB file permissions** -- `bot.db` is set to owner-only (chmod 600) on Linux/macOS
