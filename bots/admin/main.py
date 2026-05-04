@@ -24,6 +24,7 @@ COGS = [
     "bots.admin.cogs.automod",
     "bots.admin.cogs.backup",
     "bots.admin.cogs.botstats",
+    "bots.admin.cogs.health",
 ]
 
 

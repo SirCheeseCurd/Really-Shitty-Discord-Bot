@@ -13,6 +13,7 @@ Each bot runs in its own subprocess. The supervisor:
 """
 
 import asyncio
+import json
 import sys
 import os
 import signal
@@ -34,6 +35,7 @@ BOT_CONFIGS = [
 
 MAX_RESTART_DELAY = 300  # 5 minutes max backoff
 BASE_RESTART_DELAY = 5   # start at 5 seconds
+STATUS_FILE = os.path.join(os.path.dirname(__file__), "..", "supervisor_status.json")
 
 
 class BotProcess:
@@ -151,11 +153,27 @@ class Supervisor:
             })
         return result
 
+    async def write_status_file(self):
+        """Write current status to a JSON file for other processes to read."""
+        statuses = await self.status()
+        payload = {
+            "supervisor_pid": os.getpid(),
+            "supervisor_uptime": time.time() - self.start_time,
+            "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "bots": statuses,
+        }
+        try:
+            with open(STATUS_FILE, "w") as f:
+                json.dump(payload, f, indent=2)
+        except OSError:
+            log.warning("Failed to write status file")
+
     async def run(self):
         """Main loop -- start bots and wait for shutdown signal."""
+        self.start_time = time.time()
         await self.start_all()
 
-        # Print status every 60 seconds
+        # Print status and write status file every 60 seconds
         while not self.shutdown_event.is_set():
             try:
                 await asyncio.wait_for(
@@ -169,7 +187,13 @@ class Supervisor:
                         "[%s] %s | PID: %s | Restarts: %d | Uptime: %.0fs",
                         s["name"], status_str, s["pid"], s["restarts"], s["uptime"],
                     )
+                await self.write_status_file()
 
+        # Clean up status file on shutdown
+        try:
+            os.remove(STATUS_FILE)
+        except OSError:
+            pass
         await self.stop_all()
 
 
