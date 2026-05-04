@@ -18,12 +18,12 @@ intents.message_content = True
 intents.members = True
 
 COGS = [
-    # "bots.utility.cogs.poll",
-    # "bots.utility.cogs.embed_builder",
-    # "bots.utility.cogs.info",
-    # "bots.utility.cogs.remindme",
-    # "bots.utility.cogs.afk",
-    # "bots.utility.cogs.announcements",
+    "bots.utility.cogs.poll",
+    "bots.utility.cogs.embed_builder",
+    "bots.utility.cogs.info",
+    "bots.utility.cogs.remindme",
+    "bots.utility.cogs.afk",
+    "bots.utility.cogs.announcements",
 ]
 
 

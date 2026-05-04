@@ -18,12 +18,12 @@ intents.message_content = True
 intents.members = True
 
 COGS = [
-    # "bots.admin.cogs.purge",
-    # "bots.admin.cogs.slowmode",
-    # "bots.admin.cogs.tempban",
-    # "bots.admin.cogs.automod",
-    # "bots.admin.cogs.backup",
-    # "bots.admin.cogs.botstats",
+    "bots.admin.cogs.purge",
+    "bots.admin.cogs.slowmode",
+    "bots.admin.cogs.tempban",
+    "bots.admin.cogs.automod",
+    "bots.admin.cogs.backup",
+    "bots.admin.cogs.botstats",
 ]
 
 

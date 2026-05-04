@@ -19,10 +19,10 @@ intents.members = True
 intents.reactions = True
 
 COGS = [
-    # "bots.engagement.cogs.xp",
-    # "bots.engagement.cogs.leaderboard",
-    # "bots.engagement.cogs.reaction_roles",
-    # "bots.engagement.cogs.starboard",
+    "bots.engagement.cogs.xp",
+    "bots.engagement.cogs.leaderboard",
+    "bots.engagement.cogs.reaction_roles",
+    "bots.engagement.cogs.starboard",
 ]
 
 
