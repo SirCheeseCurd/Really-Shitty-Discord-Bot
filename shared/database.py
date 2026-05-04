@@ -1,4 +1,8 @@
 import aiosqlite
+import os
+import stat
+import sys
+from pathlib import Path
 from shared.config import DB_PATH
 
 _SCHEMA = """
@@ -85,13 +89,21 @@ async def get_db() -> aiosqlite.Connection:
 
 
 async def init_db() -> None:
-    """Create tables if they don't exist."""
+    """Create tables if they don't exist and restrict file permissions."""
     db = await get_db()
     try:
         await db.executescript(_SCHEMA)
         await db.commit()
     finally:
         await db.close()
+
+    # Restrict DB file to owner-only access (Linux/macOS)
+    if sys.platform != "win32":
+        db_path = Path(DB_PATH)
+        for suffix in ("", "-wal", "-shm"):
+            p = db_path.parent / (db_path.name + suffix)
+            if p.exists():
+                p.chmod(stat.S_IRUSR | stat.S_IWUSR)  # 600
 
 
 # -- Ticket helpers ----------------------------------------------------------
