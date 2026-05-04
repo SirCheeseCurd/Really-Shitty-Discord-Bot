@@ -60,6 +60,18 @@ CREATE TABLE IF NOT EXISTS afk (
     message TEXT NOT NULL DEFAULT 'AFK',
     set_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS message_activity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    channel_id INTEGER NOT NULL,
+    guild_id INTEGER NOT NULL,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_activity_ts ON message_activity(timestamp);
+CREATE INDEX IF NOT EXISTS idx_activity_user ON message_activity(user_id);
+CREATE INDEX IF NOT EXISTS idx_activity_channel ON message_activity(channel_id);
 """
 
 
