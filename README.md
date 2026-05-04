@@ -80,6 +80,8 @@ shared/                        -- config, database, logging (used by all bots)
 | /analytics activity | Hourly heatmap | Manage Server |
 | /analytics growth | Daily message trend | Manage Server |
 | /help | Browse all commands | Everyone |
+
+### Utility Bot
 | Command | Description | Permission |
 |---------|-------------|------------|
 | /poll | Create a poll | Everyone |
@@ -92,6 +94,8 @@ shared/                        -- config, database, logging (used by all bots)
 | /announce | Send announcement | Manage Server |
 | /scheduleannounce | Schedule announcement | Manage Server |
 | /help | Browse all commands | Everyone |
+
+### Admin Bot
 | Command | Description | Permission |
 |---------|-------------|------------|
 | /purge | Bulk delete messages | Manage Messages |
