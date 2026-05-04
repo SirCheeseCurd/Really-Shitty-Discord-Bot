@@ -1,0 +1,20 @@
+# Environment
+.env
+__pycache__/
+*.pyc
+*.pyo
+
+# Database
+*.db
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime
+supervisor_status.json
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
