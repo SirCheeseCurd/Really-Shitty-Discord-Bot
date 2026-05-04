@@ -59,6 +59,11 @@ shared/                        -- config, database, logging (used by all bots)
 | /removerole | Remove role from user | Manage Roles |
 | /setauditlog | Set audit log channel | Manage Server |
 | /sync | Sync slash commands | Server Owner |
+| /reload | Hot-reload a cog | Bot Owner |
+| /load | Load a cog | Bot Owner |
+| /unload | Unload a cog | Bot Owner |
+| /cogs | List loaded cogs | Bot Owner |
+| /help | Browse all commands | Everyone |
 
 ### Engagement Bot
 | Command | Description | Permission |
@@ -74,8 +79,7 @@ shared/                        -- config, database, logging (used by all bots)
 | /analytics top_channels | Most active channels | Manage Server |
 | /analytics activity | Hourly heatmap | Manage Server |
 | /analytics growth | Daily message trend | Manage Server |
-
-### Utility Bot
+| /help | Browse all commands | Everyone |
 | Command | Description | Permission |
 |---------|-------------|------------|
 | /poll | Create a poll | Everyone |
@@ -87,8 +91,7 @@ shared/                        -- config, database, logging (used by all bots)
 | /afk | Set AFK status | Everyone |
 | /announce | Send announcement | Manage Server |
 | /scheduleannounce | Schedule announcement | Manage Server |
-
-### Admin Bot
+| /help | Browse all commands | Everyone |
 | Command | Description | Permission |
 |---------|-------------|------------|
 | /purge | Bulk delete messages | Manage Messages |
@@ -101,8 +104,7 @@ shared/                        -- config, database, logging (used by all bots)
 | /botstats | Bot statistics | Everyone |
 | /ping | Check latency | Everyone |
 | /health | Supervisor dashboard | Manage Server |
-
-## Supervisor
+| /help | Browse all commands | Everyone |
 
 The supervisor (`python -m supervisor.manager`) manages all bot processes:
 
