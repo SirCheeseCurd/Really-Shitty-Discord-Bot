@@ -6,6 +6,7 @@ from discord.ext import commands
 
 from shared.config import GUILD_ID
 from shared import database as db
+from shared.validation import truncate, MAX_AFK_LENGTH
 
 log = logging.getLogger(__name__)
 
@@ -20,6 +21,7 @@ class AFK(commands.Cog):
     @app_commands.guilds(GUILD)
     @app_commands.describe(message="AFK message to show when you are mentioned")
     async def afk(self, interaction: discord.Interaction, message: str = "AFK"):
+        message = truncate(message, MAX_AFK_LENGTH)
         await db.set_afk(interaction.user.id, message)
         await interaction.response.send_message(
             f"💤 {interaction.user.display_name} is now AFK: **{message}**"

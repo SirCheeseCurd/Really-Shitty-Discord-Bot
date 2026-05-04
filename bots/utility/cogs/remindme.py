@@ -8,6 +8,7 @@ from discord.ext import commands, tasks
 
 from shared.config import GUILD_ID
 from shared import database as db
+from shared.validation import truncate, MAX_MESSAGE_LENGTH
 
 log = logging.getLogger(__name__)
 
@@ -50,6 +51,7 @@ class RemindMe(commands.Cog):
             )
             return
 
+        message = truncate(message, MAX_MESSAGE_LENGTH)
         remind_at = datetime.now(timezone.utc) + delta
         remind_at_str = remind_at.strftime("%Y-%m-%d %H:%M:%S")
 

@@ -8,6 +8,7 @@ from discord.ext import commands, tasks
 
 from shared.config import GUILD_ID
 from shared import database as db
+from shared.validation import truncate, MAX_REASON_LENGTH
 
 log = logging.getLogger(__name__)
 GUILD = discord.Object(id=GUILD_ID)
@@ -101,7 +102,7 @@ class TempBan(commands.Cog):
             return
 
         expires_at = datetime.now(timezone.utc) + delta
-        ban_reason = reason or "No reason provided"
+        ban_reason = truncate(reason or "No reason provided", MAX_REASON_LENGTH)
 
         await interaction.guild.ban(user, reason=f"Temp ban: {ban_reason} (expires {expires_at})")
 
